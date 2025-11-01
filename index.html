@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Operación de Matrices 2x3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e1e2f, #6C5CE7, #2d3436);
+    }
+    h1 {
+      color: #d3efef;
+      text-align: center;
+    }
+    h3 {
+        color: #f4eded ;
+    }
+
+    
+    .matriz {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .matriz input {
+      width: 80px;
+      margin: 05px;
+      text-align: center;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+    button {
+      padding: 10px 50px;
+      margin: 10px;
+      cursor: pointer;
+      text-align: center;
+
+    }
+  </style>
+</head>
+<body>
+  <h1>Operación de Matrices 2x3</h1>
+
+  <div class="matriz" id="matrizA">
+    <h3>Matriz A</h3>
+    <!-- Inputs para matriz A -->
+    <div id="inputsA"></div>
+  </div>
+
+  <div class="matriz" id="matrizB">
+    <h3>Matriz B</h3>
+    <!-- Inputs para matriz B -->
+    <div id="inputsB"></div>
+  </div>
+
+  <label for="operacion">Operación:</label>
+  <select id="operacion">
+    <option value="+">Sumar (+)</option>
+    <option value="-">Restar (-)</option>
+  </select>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    // Crear inputs para matrices
+    function crearInputs(id) {
+      const container = document.getElementById(id);
+      for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 3; j++) {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.id = `${id}_${i}_${j}`;
+          container.appendChild(input);
+        }
+        container.appendChild(document.createElement("br"));
+      }
+    }
+
+    crearInputs("inputsA");
+    crearInputs("inputsB");
+
+    function obtenerMatriz(id) {
+      const matriz = [];
+      for (let i = 0; i < 2; i++) {
+        const fila = [];
+        for (let j = 0; j < 3; j++) {
+          const valor = parseInt(document.getElementById(`${id}_${i}_${j}`).value) || 0;
+          fila.push(valor);
+        }
+        matriz.push(fila);
+      }
+      return matriz;
+    }
+
+    function operarMatrices(A, B, operacion) {
+      const resultado = [];
+      for (let i = 0; i < 2; i++) {
+        const fila = [];
+        for (let j = 0; j < 3; j++) {
+          fila.push(operacion === "+" ? A[i][j] + B[i][j] : A[i][j] - B[i][j]);
+        }
+        resultado.push(fila);
+      }
+      return resultado;
+    }
+
+    function calcular() {
+      const A = obtenerMatriz("inputsA");
+      const B = obtenerMatriz("inputsB");
+      const operacion = document.getElementById("operacion").value;
+
+      const resultado = operarMatrices(A, B, operacion);
+      document.getElementById("resultado").innerHTML = `
+        <h3>Resultado:</h3>
+        ${resultado.map(fila => fila.join(" | ")).join("<br>")}
+      `;
+    }
+  </script>
+</body>
+</html>
